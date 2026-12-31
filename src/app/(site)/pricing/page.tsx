@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { product } from "@config";
+import { Plans } from "@/client/plans";
+export const metadata: Metadata = { title: "Pricing", description: "From $79 a month by the number of water meters. 30 days free, no card." };
+export default function Page() { return <div className="pricing"><h1>One price for the town, by its meters</h1><Plans plans={product.plans.map((p) => ({ id: p.id, name: p.name, monthly: p.monthly, meters: p.limits.meters!, people: p.limits.members }))} />
+  <dl className="asks"><dt>What is in every plan?</dt><dd>Everything: letters, emails, files of texts, leak credits, exports and automatic files. Plans differ in size only.</dd><dt>What is free?</dt><dd>30 days with up to 2,500 meters and ten people. No card.</dd><dt>And after that?</dt><dd>You can still read and download everything. Choose a plan to make changes.</dd><dt>Do we need new meters?</dt><dd>No. You need a file with readings. Hourly or daily readings can show water that never stops. Monthly readings only show high use.</dd><dt>Can the town pay by invoice?</dt><dd><Link href="/contact">Write to us</Link> with the number of meters and what your office needs on it.</dd><dt>More than 10,000 meters?</dt><dd>We haven&apos;t tested that size, so we don&apos;t sell it.</dd><dt>Can we stop?</dt><dd>Any month. The plan runs to the end of the month you paid for.</dd></dl></div>; }

@@ -1,0 +1,1634 @@
+[
+ {
+  "step": 1,
+  "holes": false,
+  "rule": "24 hours",
+  "homes": 16,
+  "falseAlarms": 12,
+  "homeYears": 11.6,
+  "perHomeYear": 1.03,
+  "homesWithFalse": 3,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 2,
+    "in8": 3,
+    "ever": 5,
+    "mid": 5.75
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 11,
+    "in8": 12,
+    "ever": 16,
+    "mid": 3.75
+   }
+  ]
+ },
+ {
+  "step": 1,
+  "holes": false,
+  "rule": "48 hours",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 1,
+    "in8": 1,
+    "ever": 2,
+    "mid": 1.75
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 39,
+    "in8": 39,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 39,
+    "in8": 39,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 39,
+    "in8": 39,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 39,
+    "in8": 39,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 39,
+    "in8": 39,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 1,
+  "holes": false,
+  "rule": "bill",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 8,
+    "mid": 19.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 20,
+    "mid": 19.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 2,
+    "in8": 3,
+    "ever": 28,
+    "mid": 17.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   }
+  ]
+ },
+ {
+  "step": 1,
+  "holes": false,
+  "rule": "ours",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 40,
+    "ever": 40,
+    "mid": 4.75
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 40,
+    "ever": 40,
+    "mid": 4.75
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 1,
+    "in8": 40,
+    "ever": 40,
+    "mid": 4.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 40,
+    "in8": 41,
+    "ever": 41,
+    "mid": 2.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 40,
+    "in8": 41,
+    "ever": 41,
+    "mid": 2.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 40,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 4,
+    "mid": 9.75
+   }
+  ]
+ },
+ {
+  "step": 10,
+  "holes": false,
+  "rule": "24 hours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 10,
+  "holes": false,
+  "rule": "48 hours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 39,
+    "in8": 39,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 39,
+    "in8": 39,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 10,
+  "holes": false,
+  "rule": "bill",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 8,
+    "mid": 19.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 20,
+    "mid": 19.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 2,
+    "in8": 3,
+    "ever": 28,
+    "mid": 17.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   }
+  ]
+ },
+ {
+  "step": 10,
+  "holes": false,
+  "rule": "ours",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 1,
+    "in8": 1,
+    "ever": 5,
+    "mid": 13.75
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 6,
+    "in8": 34,
+    "ever": 38,
+    "mid": 4.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 1.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 1,
+    "ever": 2,
+    "mid": 4.75
+   }
+  ]
+ },
+ {
+  "step": 100,
+  "holes": false,
+  "rule": "24 hours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 100,
+  "holes": false,
+  "rule": "48 hours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 100,
+  "holes": false,
+  "rule": "bill",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 7,
+    "mid": 19.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 20,
+    "mid": 19.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 2,
+    "in8": 3,
+    "ever": 28,
+    "mid": 17.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   }
+  ]
+ },
+ {
+  "step": 100,
+  "holes": false,
+  "rule": "ours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 1,
+    "mid": 13.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 2.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 1,
+  "holes": true,
+  "rule": "24 hours",
+  "homes": 16,
+  "falseAlarms": 4,
+  "homeYears": 11.6,
+  "perHomeYear": 0.34,
+  "homesWithFalse": 2,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 2,
+    "in8": 2,
+    "ever": 3,
+    "mid": 1.75
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 22,
+    "in8": 34,
+    "ever": 39,
+    "mid": 3.75
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 22,
+    "in8": 34,
+    "ever": 39,
+    "mid": 3.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 22,
+    "in8": 34,
+    "ever": 39,
+    "mid": 3.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 22,
+    "in8": 34,
+    "ever": 39,
+    "mid": 3.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 22,
+    "in8": 34,
+    "ever": 39,
+    "mid": 3.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 3,
+    "in8": 5,
+    "ever": 7,
+    "mid": 5.75
+   }
+  ]
+ },
+ {
+  "step": 1,
+  "holes": true,
+  "rule": "48 hours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 5,
+    "in8": 11,
+    "ever": 17,
+    "mid": 7.75
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 5,
+    "in8": 11,
+    "ever": 17,
+    "mid": 7.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 5,
+    "in8": 11,
+    "ever": 17,
+    "mid": 7.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 5,
+    "in8": 11,
+    "ever": 17,
+    "mid": 7.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 5,
+    "in8": 11,
+    "ever": 17,
+    "mid": 7.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 1,
+  "holes": true,
+  "rule": "bill",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 8,
+    "mid": 19.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 20,
+    "mid": 19.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 2,
+    "in8": 2,
+    "ever": 24,
+    "mid": 19.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   }
+  ]
+ },
+ {
+  "step": 1,
+  "holes": true,
+  "rule": "ours",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 35,
+    "ever": 40,
+    "mid": 5.75
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 36,
+    "ever": 40,
+    "mid": 4.75
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 36,
+    "ever": 40,
+    "mid": 4.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 38,
+    "in8": 40,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 38,
+    "in8": 40,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 38,
+    "in8": 40,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 3,
+    "mid": 9.75
+   }
+  ]
+ },
+ {
+  "step": 10,
+  "holes": true,
+  "rule": "24 hours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 22,
+    "in8": 34,
+    "ever": 39,
+    "mid": 3.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 22,
+    "in8": 34,
+    "ever": 39,
+    "mid": 3.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 10,
+  "holes": true,
+  "rule": "48 hours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 5,
+    "in8": 11,
+    "ever": 17,
+    "mid": 7.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 5,
+    "in8": 11,
+    "ever": 17,
+    "mid": 7.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 10,
+  "holes": true,
+  "rule": "bill",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 8,
+    "mid": 19.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 20,
+    "mid": 19.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 2,
+    "in8": 2,
+    "ever": 24,
+    "mid": 19.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   }
+  ]
+ },
+ {
+  "step": 10,
+  "holes": true,
+  "rule": "ours",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 1,
+    "in8": 2,
+    "ever": 5,
+    "mid": 13.75
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 3,
+    "in8": 31,
+    "ever": 39,
+    "mid": 5.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 40,
+    "in8": 40,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 40,
+    "in8": 40,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 40,
+    "in8": 40,
+    "ever": 40,
+    "mid": 2.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 100,
+  "holes": true,
+  "rule": "24 hours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 100,
+  "holes": true,
+  "rule": "48 hours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ },
+ {
+  "step": 100,
+  "holes": true,
+  "rule": "bill",
+  "homes": 16,
+  "falseAlarms": 1,
+  "homeYears": 11.6,
+  "perHomeYear": 0.09,
+  "homesWithFalse": 1,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 7,
+    "mid": 19.75
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 20,
+    "mid": 19.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 2,
+    "in8": 2,
+    "ever": 24,
+    "mid": 19.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 2,
+    "mid": 14.75
+   }
+  ]
+ },
+ {
+  "step": 100,
+  "holes": true,
+  "rule": "ours",
+  "homes": 16,
+  "falseAlarms": 0,
+  "homeYears": 11.6,
+  "perHomeYear": 0,
+  "homesWithFalse": 0,
+  "found": [
+   {
+    "q": 0.5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 1,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 2,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 5,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   },
+   {
+    "q": 10,
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 1,
+    "mid": 13.75
+   },
+   {
+    "q": 30,
+    "tried": 41,
+    "in4": 41,
+    "in8": 41,
+    "ever": 41,
+    "mid": 2.75
+   },
+   {
+    "q": "pulse",
+    "tried": 41,
+    "in4": 0,
+    "in8": 0,
+    "ever": 0,
+    "mid": null
+   }
+  ]
+ }
+]
