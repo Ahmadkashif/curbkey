@@ -1,6 +1,6 @@
 # Status of Curbkey, 2027-01-01
 
-87 unit and API tests and 18 browser tests pass. The browser tests walk the full journey at laptop and phone size (360 pixels) on a production build. All of it ran from a clean copy. There a backup was made and restored, and the Docker image was built, started and opened a sample.
+89 unit and API tests and 18 browser tests pass (January 1, 2027). The browser tests walk the full journey at laptop and phone size (360 pixels) on a production build. All of it ran from a clean copy. There a backup was made and restored, and the Docker image was built, started and opened a sample.
 
 | # | Criterion | State | Proof |
 |---|---|---|---|
