@@ -9,7 +9,7 @@ import { db } from "../server/db.ts";
 import { sendMail } from "../server/email.ts";
 import { env } from "../server/env.ts";
 import { Oops } from "../server/errors.ts";
-import { deleteFile, getFile } from "../server/files.ts";
+import { deleteFile, fileInUse, getFile } from "../server/files.ts";
 import { assertRoom } from "../server/plans.ts";
 import type { Scoped } from "../server/scoped.ts";
 import { type Letters, lettersOf, oddWords, wordsFor } from "./letters.ts";
@@ -257,6 +257,6 @@ export function decide(ws: Desk, id: string, yes: boolean, reason: string): Clai
   const d = workOut(ws, c); if (yes && !d) throw new Oops(409, "Type in the town's rates and credit policy first."); if (yes && d!.credit.misses.length && !reason) throw new Oops(400, "This request doesn't meet the policy. Write why you approve it anyway."); if (!yes && !reason) throw new Oops(400, "Write why, so you can tell the customer.");
   const m = ws.data.get<MeterRow>("meter", c.meter_id), now = ws.data.update<ClaimRow>("claim", id, { status: yes ? "approved" : "declined", result: d ? JSON.stringify(d) : "", total: yes ? d!.credit.total : 0, reason, decided_by: ws.userName, decided_at: new Date().toISOString() }); ws.record(yes ? "credit.approved" : "credit.declined", m.number, undefined, yes ? now.total : reason); return now;
 }
-export function removeClaim(ws: Desk, id: string) { const c = ws.data.get<ClaimRow>("claim", id, "That request"); if (c.status === "approved") throw new Oops(409, "An approved credit stays in the record."); ws.data.remove("claim", id); if (c.file_id) try { deleteFile(ws.id, c.file_id); } catch { /* gone already */ } ws.record("credit.deleted"); }
+export function removeClaim(ws: Desk, id: string) { const c = ws.data.get<ClaimRow>("claim", id, "That request"); if (c.status === "approved") throw new Oops(409, "An approved credit stays in the record."); ws.data.remove("claim", id); /* Another request may hold the same bill. */ if (c.file_id && !fileInUse(ws.id, c.file_id)) try { deleteFile(ws.id, c.file_id); } catch { /* gone already */ } ws.record("credit.deleted"); }
 export type { Credit };
 export const upTo = (t: number, c: Clock) => { const x = local(t, c), h = +x.time.slice(0, 2); return `${shortDay(x.day)}, ${h % 12 || 12}:${x.time.slice(3)} ${h < 12 ? "am" : "pm"}`; };
