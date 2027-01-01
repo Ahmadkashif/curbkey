@@ -241,6 +241,8 @@ export function oddMeters(b: Board) {
 export const runsOf = (ws: Read, m: MeterRow, set: SetupRow) => { const ps = pointsOf(ws, m.id); return ps.length < 2 ? [] : runs(spansOf(m, ps), stepOf(m, ps), rulesOf(set)); };
 
 // Leak credits
+/** The day in the town at a saved time. */
+export const dayIn = (set: SetupRow, at: string | number) => local((typeof at === "number" ? at : Date.parse(at)) / 60000, clockOf(set)).day;
 export const claims = (ws: Read) => ws.data.list<ClaimRow>("claim", { desc: true, limit: ALL });
 /** What our own readings say about one bill: its gallons, and what is normal for a bill of that length. */
 export function billFor(ws: Read, meter: string, from: string, to: string): { gallons: number | null; usual: number | null; basis: Policy["basis"] | null } {
@@ -254,7 +256,7 @@ export function workOut(ws: Read, c: ClaimRow): Decided | null {
   if (c.status !== "open" && c.result) return JSON.parse(c.result) as Decided;
   const set = setupOf(ws), rates = ratesOf(set), policy = policyOf(set); if (!rates || !policy) return null;
   const last = db().prepare("select max(decided_at) at from claim where workspace_id = ? and meter_id = ? and status = 'approved' and id <> ?").get(ws.id, c.meter_id, c.id) as { at: string | null };
-  return { rates, policy, credit: credit({ bills: JSON.parse(c.bills) as Bill[], repaired: c.repaired, asked: c.asked, proof: !!c.proof, last: last.at ? last.at.slice(0, 10) : null }, policy, rates) };
+  return { rates, policy, credit: credit({ bills: JSON.parse(c.bills) as Bill[], repaired: c.repaired, asked: c.asked, proof: !!c.proof, last: last.at ? dayIn(set, last.at) : null }, policy, rates) };
 }
 export function addClaim(ws: Desk, g: ClaimIn): ClaimRow { const m = ws.data.get<MeterRow>("meter", g.meter, "That meter"), c = ws.data.insert<ClaimRow>("claim", { meter_id: m.id, bills: JSON.stringify([...g.bills].sort((a, b) => (a.from < b.from ? -1 : 1))), repaired: g.repaired, asked: g.asked, proof: g.proof || !!g.file, file_id: g.file ? getFile(ws.id, g.file).id : null, note: g.note, by_name: ws.userName }); ws.record("credit.asked", m.number); return c; }
 export function decide(ws: Desk, id: string, yes: boolean, reason: string): ClaimRow {

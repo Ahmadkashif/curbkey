@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { product } from "@config";
 import { Do, InviteForm, RenameForm } from "@/client/account-forms";
 import { LettersForm, PolicyForm, RatesForm, SetupForm } from "@/client/desk";
-import { policyOf, ratesOf, setupOf } from "@/product/desk";
+import { dayIn, policyOf, ratesOf, setupOf } from "@/product/desk";
 import { DEFAULTS, lettersOf } from "@/product/letters";
 import { db } from "@/server/db";
 import { env } from "@/server/env";
@@ -66,7 +66,7 @@ export default async function Page() {
 
       <section aria-labelledby="plan">
         <h2 id="plan">Plan</h2>
-        <p>{s.plan.name}{s.state === "trial" && s.billing && ` until ${s.trialEndsAt.slice(0, 10)}`}{s.state === "ended" && ", ended"}</p>
+        <p>{s.plan.name}{s.state === "trial" && s.billing && ` until ${dayIn(setupOf(ws), s.trialEndsAt)}`}{s.state === "ended" && ", ended"}</p>
         {used}
         {!s.billing && <p>Payments are not switched on yet. The free trial goes on until they are.</p>}
         {owner && s.billing && (s.state === "paid"

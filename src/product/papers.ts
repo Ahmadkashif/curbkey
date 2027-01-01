@@ -1,6 +1,6 @@
 // Letters and credit worksheets as PDF, and the lists as files.
 import { PDFDocument, type PDFFont, type PDFPage, rgb, StandardFonts } from "pdf-lib";
-import { local } from "../engine/clock.ts";
+import { type Clock, local } from "../engine/clock.ts";
 import { type Cell, writeXlsx } from "../engine/table.ts";
 import type { Board, Sent } from "./desk.ts";
 import { BOXES, type ClaimRow, type Decided, type Meter, type MeterRow, type SetupRow } from "./types.ts";
@@ -45,7 +45,7 @@ export function listXlsx(b: Board, rows: Meter[]) {
   const head: Cell[] = ["Meter", "Account", "Account holder", "Address", "Where it stands", "In words", "Water has not stopped since", "At least, gallons an hour", "Gallons so far", "Extra cost so far", "Last warning", "How", "Set aside until", "Why", "Last reading", "Note"];
   return writeXlsx([{ name: "Meters", widths: [14, 12, 24, 30, 20, 70, 16, 12, 12, 12, 13, 9, 13, 26, 13, 30], rows: [head, ...rows.map((x): Cell[] => [x.m.number, x.m.account, x.m.name, x.m.service, BOXES[x.box], x.says, x.kind === "run" ? day(x.s!.check.since) : "", x.kind === "run" ? Number(gallons(x.s!.check.flow).replace(/,/g, "")) : null, x.kind === "run" ? x.s!.check.gallons : null, x.cost, x.last ? day(Date.parse(x.last.created_at) / 60000) : "", x.last?.how ?? "", x.m.quiet_until ?? "", x.m.quiet_why, day(x.s?.last), x.m.note])] }]);
 }
-export async function claimPdf(town: string, m: MeterRow, c: ClaimRow, d: Decided): Promise<Uint8Array<ArrayBuffer>> {
+export async function claimPdf(town: string, m: MeterRow, c: ClaimRow, d: Decided, clock: Clock): Promise<Uint8Array<ArrayBuffer>> {
   const { pdf, font, bold } = await start(`Leak credit for meter ${m.number}`); let page = pdf.addPage([W, H]), y = H - M;
   const line = (h: number) => { if (y - h < 56) { page = pdf.addPage([W, H]); y = H - M; } }, say = (t: string, f = font, s = 10.5, color = INK) => { for (const l of wrap(f, s, W - 2 * M, t)) { line(s * 1.4); page.drawText(l, { x: M, y, size: s, font: f, color }); y -= s * 1.4; } };
   const row = (a: string, b: string, f = font) => { const ls = wrap(f, 10.5, 330, a); line(ls.length * 15); const right = plain(f, b); page.drawText(right, { x: W - M - f.widthOfTextAtSize(right, 10.5), y, size: 10.5, font: f, color: INK }); for (const l of ls) { page.drawText(l, { x: M, y, size: 10.5, font: f, color: INK }); y -= 15; } }, rule = () => { page.drawLine({ start: { x: M, y: y + 6 }, end: { x: W - M, y: y + 6 }, thickness: 0.6, color: RULE }); y -= 9; };
@@ -58,7 +58,7 @@ export async function claimPdf(town: string, m: MeterRow, c: ClaimRow, d: Decide
   }
   if (d.credit.capped) row(`The policy allows at most ${money(p.cap)} (worked out: ${money(d.credit.full)})`, money(d.credit.total)); rule(); row(c.status === "declined" ? "Credit worked out, not given" : "Credit", money(d.credit.total), bold); y -= 6;
   say(d.credit.misses.length ? "Where the request doesn't meet the policy:" : "The request meets every rule of the policy.", bold); for (const x of d.credit.misses) say(x); y -= 6;
-  say(c.status === "open" ? "Not decided yet. An owner has to approve this." : `${c.status === "approved" ? "Approved" : "Declined"} by ${c.decided_by} on ${longDay(c.decided_at!)}.${c.reason ? ` ${c.reason}` : ""}`, bold); y -= 6;
+  say(c.status === "open" ? "Not decided yet. An owner has to approve this." : `${c.status === "approved" ? "Approved" : "Declined"} by ${c.decided_by} on ${longDay(local(Date.parse(c.decided_at!) / 60000, clock).day)}.${c.reason ? ` ${c.reason}` : ""}`, bold); y -= 6;
   say(`Policy as the town typed it: use of at least ${p.trigger} times normal, ${p.water}% of extra water and ${p.sewer}% of extra sewer, ${many(p.bills, "bill")} at most${p.every ? `, one credit in ${p.every} months` : ""}${p.days ? `, asked within ${p.days} days of the repair` : ""}${p.proof ? ", with proof of repair" : ""}${p.cap ? `, ${money(p.cap)} at most` : ""}.`, font, 9, SOFT);
   return save(pdf);
 }
