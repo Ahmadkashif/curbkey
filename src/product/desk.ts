@@ -12,8 +12,10 @@ import { Oops } from "../server/errors.ts";
 import { deleteFile, fileInUse, getFile } from "../server/files.ts";
 import { assertRoom } from "../server/plans.ts";
 import type { Scoped } from "../server/scoped.ts";
+import type { Workspace } from "../server/workspace.ts";
+import { assertCanDelete } from "./finished.ts";
 import { type Letters, lettersOf, oddWords, wordsFor } from "./letters.ts";
-import { type AccountColumns, type ArrivalRow, type Box, type ChangeSetup, type ClaimIn, type ClaimRow, type Decided, type How, type Kind, type LayoutIn, layoutFor, type Meter, type MeterRow, type NoticeRow, type Patch, type SetupRow, type State } from "./types.ts";
+import { type AccountColumns, type ArrivalRow, type BackRow, type Box, type ChangeSetup, type ClaimIn, type ClaimRow, type Decided, type How, type Kind, type LayoutIn, layoutFor, type Meter, type MeterRow, type NoticeRow, type Patch, type SetupRow, type State } from "./types.ts";
 import { addDays, daysFrom, gallons, longDay, many, shortDay, weekDay } from "./words.ts";
 
 export type Read = { id: string; name: string; data: Scoped };
@@ -223,7 +225,10 @@ export async function warn(ws: Desk, ids: string[], how: How) {
 export type Sent = NoticeRow & { number: string; name: string; service: string };
 export const noticesOf = (ws: Read, where: { batch?: string; meter?: string } = {}): Sent[] => db().prepare(`select n.*, m.number, m.name, m.service from notice n join meter m on m.id = n.meter_id where n.workspace_id = ?${where.batch ? " and n.batch = ?" : ""}${where.meter ? " and n.meter_id = ?" : ""} order by ${where.batch ? "m.number" : "n.created_at desc, m.number"} limit 5000`).all(ws.id, ...[where.batch, where.meter].filter((x): x is string => !!x)) as Sent[];
 export function batchOf(ws: Read, id: string): Sent[] { const all = noticesOf(ws, { batch: id }); if (!all.length) throw new Oops(404, "Those warnings were not found."); return all; }
-export function dropBatch(ws: Desk, id: string) { const all = batchOf(ws, id); if (all[0]!.how === "email") throw new Oops(409, "These emails were sent. They can't be taken back."); db().prepare("delete from notice where workspace_id = ? and batch = ?").run(ws.id, id); ws.record("warned.undone", many(all.length, "meter")); }
+/** Warnings for this meter that somebody said didn't go out. */
+export const takenBack = (ws: Read, meter: string) => ws.data.list<BackRow>("notice_back", { where: { meter_id: meter }, desc: true });
+/** They no longer count as sent. What they said stays on the meter's page. */
+export function dropBatch(ws: Desk, id: string) { const all = batchOf(ws, id); if (all[0]!.how === "email") throw new Oops(409, "These emails were sent. They can't be taken back."); db().transaction(() => { for (const n of all) ws.data.insert("notice_back", { meter_id: n.meter_id, batch: n.batch, how: n.how, sent_to: n.sent_to, words: n.words, by_name: n.by_name, made_at: n.created_at, back_by: ws.userName }); db().prepare("delete from notice where workspace_id = ? and batch = ?").run(ws.id, id); ws.record("warned.undone", many(all.length, "meter")); })(); }
 /** What happened after the warnings. We count water that stopped. We don't say that the warning was the reason. */
 export function after(ws: Read) {
   const all = noticesOf(ws), run = all.filter((n) => n.kind === "run"), first = new Map<string, Sent>(); for (const n of [...run].reverse()) { const k = `${n.meter_id}|${n.stopped_t ?? "on"}`; if (!first.has(k)) first.set(k, n); }
@@ -257,6 +262,7 @@ export function decide(ws: Desk, id: string, yes: boolean, reason: string): Clai
   const d = workOut(ws, c); if (yes && !d) throw new Oops(409, "Type in the town's rates and credit policy first."); if (yes && d!.credit.misses.length && !reason) throw new Oops(400, "This request doesn't meet the policy. Write why you approve it anyway."); if (!yes && !reason) throw new Oops(400, "Write why, so you can tell the customer.");
   const m = ws.data.get<MeterRow>("meter", c.meter_id), now = ws.data.update<ClaimRow>("claim", id, { status: yes ? "approved" : "declined", result: d ? JSON.stringify(d) : "", total: yes ? d!.credit.total : 0, reason, decided_by: ws.userName, decided_at: new Date().toISOString() }); ws.record(yes ? "credit.approved" : "credit.declined", m.number, undefined, yes ? now.total : reason); return now;
 }
-export function removeClaim(ws: Desk, id: string) { const c = ws.data.get<ClaimRow>("claim", id, "That request"); if (c.status === "approved") throw new Oops(409, "An approved credit stays in the record."); ws.data.remove("claim", id); /* Another request may hold the same bill. */ if (c.file_id && !fileInUse(ws.id, c.file_id)) try { deleteFile(ws.id, c.file_id); } catch { /* gone already */ } ws.record("credit.deleted"); }
+export const DECIDED = "An owner has decided about this request.";
+export function removeClaim(ws: Desk & Pick<Workspace, "role">, id: string) { const c = ws.data.get<ClaimRow>("claim", id, "That request"); if (c.status === "approved") throw new Oops(409, "An approved credit stays in the record."); assertCanDelete(ws, c, DECIDED); ws.data.remove("claim", id); /* Another request may hold the same bill. */ if (c.file_id && !fileInUse(ws.id, c.file_id)) try { deleteFile(ws.id, c.file_id); } catch { /* gone already */ } ws.record("credit.deleted", ws.data.get<MeterRow>("meter", c.meter_id).number, { status: c.status, asked: c.asked, bills: JSON.parse(c.bills), reason: c.reason, decided_by: c.decided_by, decided_at: c.decided_at, by_name: c.by_name }); }
 export type { Credit };
 export const upTo = (t: number, c: Clock) => { const x = local(t, c), h = +x.time.slice(0, 2); return `${shortDay(x.day)}, ${h % 12 || 12}:${x.time.slice(3)} ${h < 12 ? "am" : "pm"}`; };
