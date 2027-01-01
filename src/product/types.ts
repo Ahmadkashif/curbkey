@@ -12,7 +12,9 @@ export type ArrivalRow = { id: string; what: "readings" | "accounts"; name: stri
 export type Kind = "run" | "high";
 export type How = "letter" | "email" | "text";
 export type NoticeRow = { id: string; meter_id: string; batch: string; kind: Kind; how: How; sent_to: string; words: string; since_t: number | null; data_t: number | null; flow: number | null; gallons: number | null; cost: number | null; stopped_t: number | null; by_name: string; created_at: string };
-export type ClaimRow = { id: string; meter_id: string; bills: string; repaired: string | null; asked: string; proof: number; file_id: string | null; note: string; status: "open" | "approved" | "declined"; result: string; total: number | null; reason: string; by_name: string; decided_by: string | null; decided_at: string | null; created_at: string };
+/** A warning somebody said didn't go out. */
+export type BackRow = { id: string; meter_id: string; batch: string; how: How; sent_to: string; words: string; by_name: string; made_at: string; back_by: string; created_at: string };
+export type ClaimRow = { id: string; meter_id: string; bills: string; repaired: string | null; asked: string; proof: number; file_id: string | null; note: string; status: "open" | "approved" | "declined"; result: string; total: number | null; reason: string; by_name: string; decided_by: string | null; decided_at: string | null; finished_at: string | null; created_at: string };
 /** What the last check found, kept with the meter. */
 export type State = { check: Check; far: boolean; high: High | null; /** The register has not moved since then. */ idle: number | null; /** The last time the register went back. */ back: number | null; first: number; last: number; count: number; /** What the meter counts in, in gallons. */ step: number; /** Gallons in 30 normal days. */ usual: number | null };
 
